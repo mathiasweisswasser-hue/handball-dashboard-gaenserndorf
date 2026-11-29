@@ -1,6 +1,6 @@
 {
   "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680",
-  "fetched_at": "2026-11-29T12:43:46.562431+00:00",
+  "fetched_at": "2026-11-29T12:44:09.154273+00:00",
   "standings": [
     {
       "rank": 1,
@@ -126,7 +126,7 @@
       "time": "14:00",
       "home": "UHC Raiffeisenbank Gänserndorf",
       "away": "Union Korneuburg  Damen",
-      "score": "10:29"
+      "score": "24:25"
     },
     {
       "date": "27.09.2026",
@@ -136,25 +136,18 @@
       "score": "25:26"
     },
     {
-      "date": "04.10.2026",
-      "time": "11:15",
-      "home": "Union Korneuburg  Damen",
-      "away": "UHC Raiffeisenbank Gänserndorf",
-      "score": "26:32"
+      "date": "10.10.2026",
+      "time": "10:10",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "Hypo NÖ 3 (a.K.)",
+      "score": "22:26"
     },
     {
       "date": "18.10.2026",
       "time": "11:30",
       "home": "GKL Krems - Langenlois",
       "away": "UHC Raiffeisenbank Gänserndorf",
-      "score": "20:29"
-    },
-    {
-      "date": "15.11.2026",
-      "time": "11:15",
-      "home": "UHC Raiffeisenbank Gänserndorf",
-      "away": "SG Stockerau-Hollabrunn",
-      "score": "33:18"
+      "score": "16:31"
     },
     {
       "date": "28.11.2026",
@@ -185,8 +178,8 @@
       "score": ""
     },
     {
-      "date": "19.12.2026",
-      "time": "13:30",
+      "date": "20.12.2026",
+      "time": "09:00",
       "home": "SG Stockerau-Hollabrunn",
       "away": "UHC Raiffeisenbank Gänserndorf",
       "score": ""
@@ -195,7 +188,7 @@
       "date": "17.01.2027",
       "time": "10:15",
       "home": "UHC Raiffeisenbank Gänserndorf",
-      "away": "SG Stockerau-Hollabrunn",
+      "away": "Hypo NÖ 1",
       "score": ""
     },
     {
