@@ -29,7 +29,8 @@ def main():
  teams=[x["team"].replace("  "," ").strip() for x in standings]
  teams=sorted(set(teams+[TEAM_UHC]),key=len,reverse=True)
  pattern=re.compile(r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?(?:(?P<date>\d{2}\.\d{2}\.\d{4})\s+)?(?P<time>\d{2}:\d{2})\s+(?P<place>\d{2}-[\w-]+)\s+(?P<number>\d{6})\s+")
- matches=list(pattern.finditer(raw))\n fixtures=[];current_date=""
+ matches=list(pattern.finditer(raw))
+ fixtures=[];current_date=""
  for i,m in enumerate(matches):
   if m.group("date"):current_date=m.group("date")
   end=matches[i+1].start() if i+1<len(matches) else len(raw)
