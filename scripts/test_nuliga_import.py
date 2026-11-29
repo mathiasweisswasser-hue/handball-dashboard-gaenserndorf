@@ -16,6 +16,9 @@ def main():
   if len(c)>=off+9 and c[off].isdigit() and ":" in c[off+6]:
    v=c[off:off+9]
    standings.append(dict(rank=int(v[0]),team=v[1],matches=v[2],wins=v[3],draws=v[4],losses=v[5],goals=v[6],diff=v[7],points=v[8]))
+ # Hypo NÖ 3 participates außer Konkurrenz and is intentionally not ranked by nuLiga.
+ if not any("Hypo NÖ 3" in x["team"] for x in standings):
+  standings.append(dict(rank="–",team="Hypo NÖ 3 (a.K.)",matches="–",wins="–",draws="–",losses="–",goals="–",diff="–",points="a.K."))
  if not any("Gänserndorf" in x["team"] for x in standings):raise RuntimeError("Standings validation failed")
  fixtures=[];day=""
  for tr in ts[1].find_all("tr"):
