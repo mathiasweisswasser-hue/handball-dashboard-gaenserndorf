@@ -1,6 +1,6 @@
 {
-  "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?championship=N%C3%96HV+26%2F27&group=218680",
-  "fetched_at": "2026-11-29T12:35:59.023735+00:00",
+  "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680",
+  "fetched_at": "2026-11-29T12:42:09.052628+00:00",
   "standings": [
     {
       "rank": 1,
@@ -115,39 +115,53 @@
   ],
   "fixtures": [
     {
+      "date": "13.09.2026",
+      "time": "10:00",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "Perchtoldsdorf Devils",
+      "score": "14:15"
+    },
+    {
+      "date": "19.09.2026",
+      "time": "14:00",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "GKL Krems - Langenlois",
+      "score": "10:29"
+    },
+    {
+      "date": "27.09.2026",
+      "time": "16:25",
+      "home": "UNION St. Pölten",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": "25:26"
+    },
+    {
+      "date": "04.10.2026",
+      "time": "11:15",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "SG Stockerau-Hollabrunn",
+      "score": "26:32"
+    },
+    {
+      "date": "18.10.2026",
+      "time": "11:30",
+      "home": "GKL Krems - Langenlois",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": "20:29"
+    },
+    {
+      "date": "15.11.2026",
+      "time": "11:15",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "SG Stockerau-Hollabrunn",
+      "score": "33:18"
+    },
+    {
       "date": "28.11.2026",
       "time": "12:45",
       "home": "UHC Raiffeisenbank Gänserndorf",
       "away": "GKL Krems - Langenlois",
       "score": "31:27"
-    },
-    {
-      "date": "28.11.2026",
-      "time": "17:00",
-      "home": "Perchtoldsdorf Devils",
-      "away": "Roomz JAGS WVB",
-      "score": "28:24"
-    },
-    {
-      "date": "29.11.2026",
-      "time": "11:00",
-      "home": "Hypo NÖ 2",
-      "away": "Union Korneuburg  Damen",
-      "score": "19:41"
-    },
-    {
-      "date": "29.11.2026",
-      "time": "12:30",
-      "home": "Hypo NÖ 1",
-      "away": "SG Stockerau-Hollabrunn",
-      "score": "30:22"
-    },
-    {
-      "date": "02.12.2026",
-      "time": "16:45",
-      "home": "Hypo NÖ 3 (a.K.)",
-      "away": "Hypo NÖ 2",
-      "score": ""
     },
     {
       "date": "05.12.2026",
@@ -157,17 +171,59 @@
       "score": ""
     },
     {
-      "date": "08.12.2026",
-      "time": "09:45",
-      "home": "Union Korneuburg  Damen",
-      "away": "UHC Raiffeisenbank Gänserndorf",
-      "score": ""
-    },
-    {
       "date": "12.12.2026",
       "time": "12:00",
       "home": "UHC Raiffeisenbank Gänserndorf",
       "away": "SG Stockerau-Hollabrunn",
+      "score": ""
+    },
+    {
+      "date": "19.12.2026",
+      "time": "13:30",
+      "home": "SG Stockerau-Hollabrunn",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": ""
+    },
+    {
+      "date": "17.01.2027",
+      "time": "10:15",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "SG Stockerau-Hollabrunn",
+      "score": ""
+    },
+    {
+      "date": "27.02.2027",
+      "time": "13:00",
+      "home": "Hypo NÖ 1",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": ""
+    },
+    {
+      "date": "06.03.2027",
+      "time": "13:15",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "UNION St. Pölten",
+      "score": ""
+    },
+    {
+      "date": "14.03.2027",
+      "time": "14:30",
+      "home": "Hypo NÖ 3 (a.K.)",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": ""
+    },
+    {
+      "date": "11.04.2027",
+      "time": "15:00",
+      "home": "Perchtoldsdorf Devils",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": ""
+    },
+    {
+      "date": "24.04.2027",
+      "time": "11:30",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "Roomz JAGS WVB",
       "score": ""
     }
   ]
