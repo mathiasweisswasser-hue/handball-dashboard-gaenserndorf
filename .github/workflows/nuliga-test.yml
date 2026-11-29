@@ -3,10 +3,17 @@ name: Test nuLiga data import
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    # Standardbetrieb: alle 30 Minuten
+    - cron: "*/30 * * * *"
+    # Am Wochenende (typische U12-Spieltermine): alle 5 Minuten
+    - cron: "*/5 * * * 6,0"
 
 permissions:
   contents: read
+
+concurrency:
+  group: nuliga-data-refresh
+  cancel-in-progress: true
 
 jobs:
   fetch-group:
