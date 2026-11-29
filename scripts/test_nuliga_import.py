@@ -11,17 +11,20 @@ def main():
  standings=[]
  for tr in ts[0].find_all("tr"):
   c=[x.get_text(" ",strip=True) for x in tr.find_all(["th","td"],recursive=False)]
-  if len(c)>=9 and c[0].isdigit() and ":" in c[6]:
-   standings.append(dict(rank=int(c[0]),team=c[1],matches=c[2],wins=c[3],draws=c[4],losses=c[5],goals=c[6],diff=c[7],points=c[8]))
+  # nuLiga includes an empty first cell before the rank column.
+  off=1 if c and c[0]=="" else 0
+  if len(c)>=off+9 and c[off].isdigit() and ":" in c[off+6]:
+   v=c[off:off+9]
+   standings.append(dict(rank=int(v[0]),team=v[1],matches=v[2],wins=v[3],draws=v[4],losses=v[5],goals=v[6],diff=v[7],points=v[8]))
  if not any("Gänserndorf" in x["team"] for x in standings):raise RuntimeError("Standings validation failed")
  fixtures=[];day=""
  for tr in ts[1].find_all("tr"):
   c=[x.get_text(" ",strip=True).replace("\xa0"," ") for x in tr.find_all(["th","td"],recursive=False)]
-  if len(c)>=8 and re.fullmatch(r"\d{2}\.\d{2}\.\d{4}",c[1] or ""):
-   day=c[1];time=c[2];home,away,score=c[5],c[6],c[7]
-  elif len(c)>=6 and re.fullmatch(r"\d{2}:\d{2}",c[0] or ""):
-   time=c[0];home,away,score=c[3],c[4],c[5]
-  else:continue
+  if len(c)<8:continue
+  if re.fullmatch(r"\d{2}\.\d{2}\.\d{4}",c[1] or ""):day=c[1]
+  time=c[2]
+  if not re.fullmatch(r"\d{2}:\d{2}",time or ""):continue
+  home,away,score=c[5],c[6],c[7]
   if not home or not away or home in ("Heimverein","Gastverein"):continue
   if not re.fullmatch(r"\d+:\d+",score or "") or score=="0:0":score=""
   fixtures.append(dict(date=day,time=time,home=home,away=away,score=score))
