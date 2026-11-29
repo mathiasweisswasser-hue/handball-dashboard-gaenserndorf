@@ -1,6 +1,6 @@
 {
   "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680",
-  "fetched_at": "2026-11-29T12:44:09.154273+00:00",
+  "fetched_at": "2026-11-29T12:44:38.783185+00:00",
   "standings": [
     {
       "rank": 1,
@@ -125,7 +125,7 @@
       "date": "19.09.2026",
       "time": "14:00",
       "home": "UHC Raiffeisenbank Gänserndorf",
-      "away": "Union Korneuburg  Damen",
+      "away": "Union Korneuburg Damen",
       "score": "24:25"
     },
     {
@@ -150,6 +150,13 @@
       "score": "16:31"
     },
     {
+      "date": "15.11.2026",
+      "time": "11:15",
+      "home": "Hypo NÖ 2",
+      "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": "21:25"
+    },
+    {
       "date": "28.11.2026",
       "time": "12:45",
       "home": "UHC Raiffeisenbank Gänserndorf",
@@ -166,7 +173,7 @@
     {
       "date": "08.12.2026",
       "time": "09:45",
-      "home": "Union Korneuburg  Damen",
+      "home": "Union Korneuburg Damen",
       "away": "UHC Raiffeisenbank Gänserndorf",
       "score": ""
     },
@@ -210,6 +217,13 @@
       "time": "14:30",
       "home": "Hypo NÖ 3 (a.K.)",
       "away": "UHC Raiffeisenbank Gänserndorf",
+      "score": ""
+    },
+    {
+      "date": "03.04.2027",
+      "time": "11:45",
+      "home": "UHC Raiffeisenbank Gänserndorf",
+      "away": "Hypo NÖ 2",
       "score": ""
     },
     {
