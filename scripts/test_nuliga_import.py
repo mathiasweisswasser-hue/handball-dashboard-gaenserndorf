@@ -26,7 +26,7 @@ def main():
   standings.append(dict(rank="–",team="Hypo NÖ 3 (a.K.)",matches="–",wins="–",draws="–",losses="–",goals="–",diff="–",points="a.K."))
  soup=get_soup(MEETINGS_URL)
  raw=soup.get_text(" ",strip=True).replace("\xa0"," ")
- teams=[re.sub(r"\\s+"," ",x["team"]).strip() for x in standings]
+ teams=[" ".join(x["team"].replace("*","").split()) for x in standings]
  teams=sorted(set(teams+[TEAM_UHC]),key=len,reverse=True)
  pattern=re.compile(r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?(?:(?P<date>\d{2}\.\d{2}\.\d{4})\s+)?(?P<time>\d{2}:\d{2})\s+(?:v\s+)?(?P<place>\d{2}-[\w-]+)\s+(?P<number>\d{6})\s+")
  matches=list(pattern.finditer(raw))
@@ -34,7 +34,7 @@ def main():
  for i,m in enumerate(matches):
   if m.group("date"):current_date=m.group("date")
   end=matches[i+1].start() if i+1<len(matches) else len(raw)
-  segment=re.sub(r"\\s+"," ",raw[m.end():end]).strip()
+  segment=" ".join(raw[m.end():end].split())
   if TEAM_UHC not in segment:continue
   opponent=next((t for t in teams if t!=TEAM_UHC and t in segment),None)
   if not opponent:continue
