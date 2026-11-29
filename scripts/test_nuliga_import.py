@@ -24,7 +24,7 @@ def main():
  if not any("Gänserndorf" in x["team"] for x in standings):raise RuntimeError("Standings validation failed")
  if not any("Hypo NÖ 3" in x["team"] for x in standings):
   standings.append(dict(rank="–",team="Hypo NÖ 3 (a.K.)",matches="–",wins="–",draws="–",losses="–",goals="–",diff="–",points="a.K."))
- soup=get_soup(MEETINGS_URL)
+ soup=get_soup(MEETINGS_URL)\n print("DEBUG rows",[(len(tr.find_all(["th","td"])),[x.get_text(" ",strip=True) for x in tr.find_all(["th","td"])]) for tr in soup.find_all("tr")[:12]])
  raw=soup.get_text(" ",strip=True).replace("\xa0"," ")
  teams=[re.sub(r"\\s+"," ",x["team"]).strip() for x in standings]
  teams=sorted(set(teams+[TEAM_UHC]),key=len,reverse=True)
