@@ -3,7 +3,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
-URL="https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?championship=N%C3%96HV+26%2F27&group=218680"
+URL="https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680"
 def main():
  r=requests.get(URL,headers={"User-Agent":"Mozilla/5.0 HandballDashboard/1.0"},timeout=30);r.raise_for_status()
  s=BeautifulSoup(r.text,"html.parser");ts=s.find_all("table")
