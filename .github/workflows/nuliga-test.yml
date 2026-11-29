@@ -1,29 +1,48 @@
-name: Test nuLiga data import
-
+name: Refresh nuLiga and deploy website
 on:
   workflow_dispatch:
   schedule:
-    # Standardbetrieb: alle 30 Minuten
     - cron: "*/30 * * * *"
-    # Am Wochenende (typische U12-Spieltermine): alle 5 Minuten
     - cron: "*/5 * * * 6,0"
-
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "scripts/**"
+      - ".github/workflows/**"
 permissions:
-  contents: read
-
+  contents: write
+  pages: write
+  id-token: write
 concurrency:
-  group: nuliga-data-refresh
+  group: nuLiga-refresh
   cancel-in-progress: true
-
 jobs:
-  fetch-group:
+  refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install parser
-        run: pip install requests beautifulsoup4
-      - name: Fetch nuLiga group 218680
-        run: python scripts/test_nuliga_import.py
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/test_nuliga_import.py
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Update nuLiga data" && git push)
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
