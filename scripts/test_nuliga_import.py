@@ -7,7 +7,10 @@ URL="https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPag
 def main():
  r=requests.get(URL,headers={"User-Agent":"Mozilla/5.0 HandballDashboard/1.0"},timeout=30);r.raise_for_status()
  s=BeautifulSoup(r.text,"html.parser");ts=s.find_all("table")
- if len(ts)<2:raise RuntimeError("nuLiga tables missing")
+ if len(ts)<2:
+  print("DEBUG_URL",r.url,"STATUS",r.status_code,"TITLE",s.title.get_text(" ",strip=True) if s.title else "none","TABLES",len(ts))
+  print("DEBUG_BODY",s.get_text(" ",strip=True)[:5000])
+  raise RuntimeError("nuLiga meetings page has no expected tables")
  standings=[]
  for tr in ts[0].find_all("tr"):
   c=[x.get_text(" ",strip=True) for x in tr.find_all(["th","td"],recursive=False)]
