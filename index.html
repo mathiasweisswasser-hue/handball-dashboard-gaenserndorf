@@ -1,6 +1,145 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>U12W Handball – UHC Gänserndorf</title><style>
-body{margin:0;background:#f3f5f9;color:#172033;font:15px/1.5 system-ui}header{background:linear-gradient(120deg,#171d32,#354564);color:white;padding:32px max(20px,calc((100% - 1100px)/2)) 42px}h1{margin:10px 0;font-size:clamp(28px,4vw,42px)}header p{color:#d5dceb}.wrap{max-width:1100px;margin:-18px auto 40px;padding:0 16px}.section{margin:28px 0 12px;display:flex;justify-content:space-between;gap:12px}.muted{color:#667085;font-size:12px}.card{background:white;border:1px solid #e5e9f0;border-radius:15px;padding:15px;overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid #e5e9f0;text-align:right}th:nth-child(2),td:nth-child(2){text-align:left}th{font-size:10px;color:#667085;text-transform:uppercase}.uhc{background:#fff0f3;font-weight:750}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:white;border:1px solid #e5e9f0;border-radius:12px;padding:12px}.metric span{display:block;color:#667085;font-size:11px}.metric b{font-size:25px}.fixture{display:grid;grid-template-columns:100px 1fr 75px;gap:10px;padding:12px;border-bottom:1px solid #e5e9f0}.fixture.home{background:#fff4f6}.fixture small{display:block;color:#667085}.result{text-align:right;font-weight:800}.footer{text-align:center;color:#667085;font-size:11px;padding:24px}@media(max-width:600px){header{padding:24px 18px 32px}.metrics{grid-template-columns:repeat(2,1fr)}.fixture{grid-template-columns:75px 1fr}.result{grid-column:2;text-align:left}.section{flex-direction:column}}
-</style><body><header><small>NÖ Handballverband · Saison 2026/27</small><h1>UHC Gänserndorf</h1><p>U12W - Landesmeisterschaft</p></header><main class="wrap"><div class="section"><h2>Aktuelle Ligatabelle</h2><span id="updated" class="muted">Daten werden geladen …</span></div><div class="card"><table><thead><tr><th>Rang</th><th>Mannschaft</th><th>Spiele</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>+/-</th><th>Punkte</th></tr></thead><tbody id="standings"></tbody></table></div><div class="section"><h2>UHC Gänserndorf im Überblick</h2></div><div class="metrics" id="metrics"></div><div class="section"><h2>Spielplan</h2><span class="muted">Heim- und Auswärtsspiele</span></div><div class="card" id="fixtures">Lade Spielplan …</div><div class="footer">Datenquelle: nuLiga Handball · NÖHV 26/27 · Automatische Aktualisierung</div></main><script>
-const el=(tag,cls,html)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n};
-async function load(){try{let r=await fetch('./data.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(r.status);let d=await r.json();document.querySelector('#updated').textContent='Stand: '+new Date(d.fetched_at).toLocaleString('de-AT');let tb=document.querySelector('#standings');tb.innerHTML='';d.standings.forEach(t=>{let tr=el('tr',t.team.includes('Gänserndorf')?'uhc':'');[t.rank,t.team,t.matches,t.wins,t.draws,t.losses,t.goals,t.diff,t.points].forEach(v=>tr.append(el('td','',v)));tb.append(tr)});let me=d.standings.find(t=>t.team.includes('Gänserndorf'));let m=document.querySelector('#metrics');m.innerHTML='';[['Rang',me.rank],['Spiele',me.matches],['Siege',me.wins],['Punkte',me.points]].forEach(([k,v])=>{let x=el('div','metric');x.append(el('span','',k),el('b','',v));m.append(x)});let f=document.querySelector('#fixtures');f.innerHTML='';d.fixtures.filter(x=>x.home.includes('Gänserndorf')||x.away.includes('Gänserndorf')).forEach(x=>{let home=x.home.includes('Gänserndorf');f.append(el('div','fixture '+(home?'home':''),'<div>'+x.date+'<small>'+x.time+'</small></div><div>'+(home?'<b>':'')+x.home+(home?'</b>':'')+' – '+(!home?'<b>':'')+x.away+(!home?'</b>':'')+'</div><div class="result">'+(x.score||'offen')+'</div>'))})}catch(e){document.querySelector('#updated').textContent='Daten nicht verfügbar';document.querySelector('#standings').innerHTML='<tr><td colspan="9">nuLiga-Daten derzeit nicht abrufbar.</td></tr>';document.querySelector('#fixtures').textContent='Spielplan nicht verfügbar.';console.error(e)}}load();
-</script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#32116f">
+<title>U12W Handball – UHC Gänserndorf</title>
+<style>
+:root{color-scheme:light;--ink:#21104e;--purple:#351078;--purple2:#6424a0;--aqua:#12c8c7;--aqua-dark:#07999f;--mint:#baf1df;--lavender:#f1eaff;--line:#e8e0f6;--muted:#71658d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f1eaff 0,#f8f5ff 48%,#eee6ff 100%);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 78% 18%,#7733a9 0,transparent 34%),linear-gradient(112deg,#29105f 0%,#51218b 52%,#35106e 100%);min-height:230px}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.hero:before{width:78%;height:210px;right:-8%;bottom:-154px;border:34px solid transparent;border-top-color:#11c9c8;border-radius:50%;transform:rotate(-13deg);filter:drop-shadow(0 -5px 14px #13c8c766)}
+.hero:after{width:76%;height:240px;right:-12%;bottom:-190px;border:28px solid transparent;border-top-color:#d14bd4;border-radius:50%;transform:rotate(-11deg);opacity:.9}
+.hero-inner{max-width:1380px;margin:auto;padding:27px 34px 38px;position:relative;min-height:230px}
+.season{font-size:14px;letter-spacing:.02em;color:#eee4ff}
+h1{font-size:clamp(36px,5vw,66px);line-height:1.04;letter-spacing:-.035em;margin:13px 0 18px;font-weight:850}
+.competition{display:inline-flex;align-items:center;gap:11px;border:1px solid #d8c5ff9c;background:#ffffff16;border-radius:999px;padding:8px 17px;color:#fff;font-size:clamp(14px,2vw,20px);backdrop-filter:blur(8px)}
+.competition svg{width:27px;height:27px;flex:none}
+.hero-art{position:absolute;right:2.5%;top:2px;width:min(34vw,430px);height:220px;opacity:.96;pointer-events:none}
+.hero-art .orbit{fill:none;stroke:#c9a6ff;stroke-width:3;opacity:.5}
+.hero-art .player{fill:#f9efff;stroke:#e6caff;stroke-width:2;stroke-linejoin:round}
+.hero-art .ball{fill:#fff;stroke:#351078;stroke-width:2}
+.hero-art .ball-lines{fill:none;stroke:#5c2a9a;stroke-width:1.6}
+main.wrap{max-width:1380px;margin:0 auto;padding:0 28px 42px}
+.section{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 15px}
+.section h2{display:flex;align-items:center;gap:13px;margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;color:#28105c}
+.section h2 svg{width:34px;height:34px;fill:#a92bc0}
+.updated{white-space:nowrap;border:1px solid #d8c6f5;background:#f8f3ff;border-radius:15px;padding:9px 14px;color:#4c2b85;font-size:13px;box-shadow:0 4px 12px #57329a12}
+.card{background:#fff;border:1px solid #e9e0f8;border-radius:24px;padding:14px;box-shadow:0 14px 35px #55328b1b;overflow:hidden}
+.table-scroll{overflow-x:auto;border-radius:15px}
+table{width:100%;min-width:790px;border-collapse:separate;border-spacing:0;font-size:15px}
+thead th{background:linear-gradient(100deg,#6b2ca2,#351078);color:#fff;padding:14px 12px;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.045em;text-align:right;white-space:nowrap}
+thead th:first-child{border-radius:13px 0 0 13px;text-align:center}
+thead th:nth-child(2){text-align:left}
+thead th:last-child{border-radius:0 13px 13px 0}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody td:first-child{text-align:center;width:74px}
+tbody td:nth-child(2){text-align:left;font-weight:550}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even):not(.uhc){background:#f7f3ff}
+tbody tr.uhc{background:linear-gradient(90deg,#b8f0ec,#d4f8f2);font-weight:800}
+tbody tr.uhc td{border-bottom-color:#a6e8e2}
+.rank{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:34px;padding:0 9px;border-radius:12px;background:#eee9f8;color:#29105d;font-size:17px;font-weight:850}
+.rank-1{background:linear-gradient(145deg,#fff0a8,#ffca46);color:#513500}
+.rank-2{background:linear-gradient(145deg,#f1f2f5,#c8cbd4);color:#45465a}
+.rank-3{background:linear-gradient(145deg,#ffd5a4,#f59a43);color:#713a0b}
+.uhc .rank{background:linear-gradient(145deg,#14c9c8,#078f9b);color:white}
+.points{display:inline-flex;min-width:57px;justify-content:center;padding:4px 12px;border-radius:11px;background:var(--mint);color:#173c4a;font-weight:850;font-size:17px}
+.uhc .points{background:linear-gradient(145deg,#12c9c6,#078f9b);color:white;min-width:72px;padding:7px 14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric{background:#fff;border:1px solid #e8def7;border-radius:17px;padding:16px 18px;box-shadow:0 8px 22px #55328b0c}
+.metric span{display:block;color:var(--muted);font-size:12px;font-weight:650}
+.metric b{display:block;margin-top:2px;font-size:29px;line-height:1.25;color:#351078}
+.fixture-list{background:#fff;border:1px solid #e8def7;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px #55328b0c}
+.fixture{display:grid;grid-template-columns:115px minmax(0,1fr) 90px;gap:14px;align-items:center;padding:13px 17px;border-bottom:1px solid var(--line)}
+.fixture:last-child{border-bottom:0}
+.fixture.home{background:#e8faf7}
+.fixture-date{font-weight:750;color:#4a2a7e}
+.fixture-date small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.fixture-teams{font-size:14px}
+.fixture-teams strong{color:#078f9b}
+.result{text-align:right;font-weight:850;font-variant-numeric:tabular-nums}
+.footer{text-align:center;color:#7a6c95;font-size:12px;padding:28px 10px 10px}
+@media(max-width:760px){.hero,.hero-inner{min-height:210px}.hero-inner{padding:24px 20px 34px}.hero-art{width:46vw;right:-7%;top:18px;opacity:.42}h1{max-width:70%;font-size:clamp(34px,8vw,50px)}.competition{font-size:14px}main.wrap{padding:0 14px 30px}.section{align-items:flex-start;flex-direction:column;margin:23px 0 13px}.updated{white-space:normal}.card{padding:9px;border-radius:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:13px}.metric b{font-size:25px}.fixture{grid-template-columns:85px minmax(0,1fr);gap:8px;padding:12px}.result{grid-column:2;text-align:left}.fixture-teams{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.card,.metric,.fixture-list{transition:box-shadow .2s ease}.card:hover{box-shadow:0 18px 40px #55328b25}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="season">NÖ Handballverband · Saison 2026/27</div>
+  <h1>UHC Gänserndorf</h1>
+  <div class="competition">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 3 21 8 19 14 13 14 10 8ZM3.5 13 10 8M3.5 19 10 24 13 18 10 14M28.5 13 22 8 19 14 22 19 28.5 19M16 29 13 23 19 18 22 24M13 14 19 14 22 19 19 24 13 23 10 19Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+   U12W - Landesmeisterschaft
+  </div>
+  <svg class="hero-art" viewBox="0 0 430 220" aria-hidden="true">
+   <circle class="orbit" cx="258" cy="110" r="105"/><circle class="orbit" cx="258" cy="110" r="82" stroke-dasharray="12 12"/>
+   <g class="player">
+    <path d="M235 62c-8-12-6-25 4-31 11-7 24 0 25 13 1 11-7 19-17 22l-12-4Z"/>
+    <path d="M235 67c-15 1-28 11-34 26l-13 35 20 10 17-30 9 35-16 38 18 7 25-43 10-37 26 20 16-10-37-39c-9-10-24-15-41-12Z"/>
+    <path d="M205 88 175 53 160 59 190 111 213 117ZM295 105l38 14 6 13-47-5-20-15Z"/>
+    <path d="m230 177-31 25 6 10 47-19 17-26ZM258 174l15 33 12 2-2-45-12-25Z"/>
+    <path d="M237 67c17 2 27-7 31-17 13 5 19 18 12 29-8 13-28 13-43 3Z" opacity=".95"/>
+   </g>
+   <circle class="ball" cx="153" cy="55" r="14"/><path class="ball-lines" d="m153 41 5 6-2 7-7 1-4-7ZM140 52l5-4m-4 14 7 1m13-9 6 3m-12 12-1-7"/>
+  </svg>
+ </div>
+</header>
+<main class="wrap">
+ <div class="section">
+  <h2><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="7" height="12" rx="2"/><rect x="13" y="9" width="7" height="20" rx="2"/><rect x="23" y="2" width="7" height="27" rx="2"/></svg>Aktuelle Ligatabelle</h2>
+  <span id="updated" class="updated">Daten werden geladen …</span>
+ </div>
+ <section class="card" aria-label="Ligatabelle">
+  <div class="table-scroll"><table>
+   <thead><tr><th>Rang</th><th>Mannschaft</th><th>Spiele</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>+/-</th><th>Punkte</th></tr></thead>
+   <tbody id="standings"><tr><td colspan="9">Tabelle wird geladen …</td></tr></tbody>
+  </table></div>
+ </section>
+ <div class="section"><h2>UHC Gänserndorf im Überblick</h2></div>
+ <section class="metrics" id="metrics" aria-label="Mannschaftsstatistik"></section>
+ <div class="section"><h2>Spielplan</h2><span class="updated">Heim- und Auswärtsspiele</span></div>
+ <section class="fixture-list" id="fixtures" aria-label="Spielplan">Spielplan wird geladen …</section>
+ <footer class="footer">Datenquelle: nuLiga Handball · NÖHV 26/27 · Automatische Aktualisierung</footer>
+</main>
+<script>
+const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+async function load(){
+ try{
+  const response=await fetch('./data.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  const updated=new Date(data.fetched_at);
+  document.querySelector('#updated').textContent='Stand: '+updated.toLocaleString('de-AT');
+  const tbody=document.querySelector('#standings');tbody.replaceChildren();
+  data.standings.forEach(team=>{
+   const row=make('tr',team.team.includes('Gänserndorf')?'uhc':'');
+   const rankCell=make('td');const rank=make('span','rank'+(team.rank===1?' rank-1':team.rank===2?' rank-2':team.rank===3?' rank-3':''),team.rank);rankCell.append(rank);row.append(rankCell);
+   row.append(make('td','',team.team));
+   [team.matches,team.wins,team.draws,team.losses,team.goals,team.diff].forEach(value=>row.append(make('td','',value)));
+   const pointsCell=make('td');pointsCell.append(make('span','points',team.points));row.append(pointsCell);tbody.append(row);
+  });
+  const me=data.standings.find(team=>team.team.includes('Gänserndorf'));
+  const metrics=document.querySelector('#metrics');metrics.replaceChildren();
+  if(me){[['Rang',me.rank],['Spiele',me.matches],['Siege',me.wins],['Punkte',me.points]].forEach(([label,value])=>{const box=make('div','metric');box.append(make('span','',label),make('b','',value));metrics.append(box)})}
+  const fixtures=document.querySelector('#fixtures');fixtures.replaceChildren();
+  data.fixtures.filter(game=>game.home.includes('Gänserndorf')||game.away.includes('Gänserndorf')).forEach(game=>{
+   const home=game.home.includes('Gänserndorf');const item=make('div','fixture'+(home?' home':''));
+   const date=make('div','fixture-date',game.date);date.append(make('small','',game.time));item.append(date);
+   const teams=make('div','fixture-teams');teams.append(document.createTextNode(game.home+' – '+game.away));item.append(teams);
+   item.append(make('div','result',game.score||'offen'));fixtures.append(item);
+  });
+ }catch(error){
+  document.querySelector('#updated').textContent='Daten nicht verfügbar';
+  document.querySelector('#standings').replaceChildren(make('tr'));document.querySelector('#standings tr').append(make('td','','nuLiga-Daten derzeit nicht abrufbar.'));
+  document.querySelector('#fixtures').textContent='Spielplan nicht verfügbar.';console.error(error);
+ }
+}
+load();
+</script>
+</body>
+</html>
