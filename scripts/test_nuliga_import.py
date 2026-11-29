@@ -25,11 +25,10 @@ def main():
  if not any("Hypo NÖ 3" in x["team"] for x in standings):
   standings.append(dict(rank="–",team="Hypo NÖ 3 (a.K.)",matches="–",wins="–",draws="–",losses="–",goals="–",diff="–",points="a.K."))
  soup=get_soup(MEETINGS_URL)
- print("DEBUG rows",[(len(tr.find_all(["th","td"])),[x.get_text(" ",strip=True) for x in tr.find_all(["th","td"])]) for tr in soup.find_all("tr")[:12]])
  raw=soup.get_text(" ",strip=True).replace("\xa0"," ")
  teams=[re.sub(r"\\s+"," ",x["team"]).strip() for x in standings]
  teams=sorted(set(teams+[TEAM_UHC]),key=len,reverse=True)
- pattern=re.compile(r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?(?:(?P<date>\d{2}\.\d{2}\.\d{4})\s+)?(?P<time>\d{2}:\d{2})\s+(?P<place>\d{2}-[\w-]+)\s+(?P<number>\d{6})\s+")
+ pattern=re.compile(r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?(?:(?P<date>\d{2}\.\d{2}\.\d{4})\s+)?(?P<time>\d{2}:\d{2})\s+(?:v\s+)?(?P<place>\d{2}-[\w-]+)\s+(?P<number>\d{6})\s+")
  matches=list(pattern.finditer(raw))
  fixtures=[];current_date=""
  for i,m in enumerate(matches):
