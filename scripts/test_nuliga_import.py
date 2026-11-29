@@ -25,12 +25,11 @@ def main():
  if not any("Hypo NÖ 3" in x["team"] for x in standings):
   standings.append(dict(rank="–",team="Hypo NÖ 3 (a.K.)",matches="–",wins="–",draws="–",losses="–",goals="–",diff="–",points="a.K."))
  soup=get_soup(MEETINGS_URL)
- raw=soup.get_text(" ",strip=True).replace("\\xa0"," ")
+ raw=soup.get_text(" ",strip=True).replace("\xa0"," ")
  teams=[x["team"].replace("  "," ").strip() for x in standings]
  teams=sorted(set(teams+[TEAM_UHC]),key=len,reverse=True)
- pattern=re.compile(r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+)?(?:(?P<date>\\d{2}\\.\\d{2}\\.\\d{4})\\s+)?(?P<time>\\d{2}:\\d{2})\\s+(?P<place>\\d{2}-[\\w-]+)\\s+(?P<number>\\d{6})\\s+")
- matches=list(pattern.finditer(raw))\n print("DEBUG records",len(matches),"uhc_pos",raw.find(TEAM_UHC),"regex",pattern.pattern)\n print("DEBUG around UHC",raw[max(0,raw.find(TEAM_UHC)-100):raw.find(TEAM_UHC)+180])
- fixtures=[];current_date=""
+ pattern=re.compile(r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?(?:(?P<date>\d{2}\.\d{2}\.\d{4})\s+)?(?P<time>\d{2}:\d{2})\s+(?P<place>\d{2}-[\w-]+)\s+(?P<number>\d{6})\s+")
+ matches=list(pattern.finditer(raw))\n fixtures=[];current_date=""
  for i,m in enumerate(matches):
   if m.group("date"):current_date=m.group("date")
   end=matches[i+1].start() if i+1<len(matches) else len(raw)
@@ -39,7 +38,7 @@ def main():
   opponent=next((t for t in teams if t!=TEAM_UHC and t in segment),None)
   if not opponent:continue
   home_first=segment.find(TEAM_UHC)<segment.find(opponent)
-  score_match=re.search(r"(\\d{1,2}:\\d{1,2})\\s*$",segment)
+  score_match=re.search(r"(\d{1,2}:\d{1,2})\s*$",segment)
   score=score_match.group(1) if score_match else ""
   if score=="0:0":score=""
   fixtures.append(dict(date=current_date,time=m.group("time"),home=TEAM_UHC if home_first else opponent,away=opponent if home_first else TEAM_UHC,score=score))
