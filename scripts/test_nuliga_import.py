@@ -1,35 +1,31 @@
+import json,re
+from datetime import datetime,timezone
+from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
-from datetime import datetime, timezone
-
-URL = "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?championship=N%C3%96HV+26%2F27&group=218680"
-
+URL="https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?championship=N%C3%96HV+26%2F27&group=218680"
 def main():
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; HandballDashboard/1.0)"}
-    response = requests.get(URL, headers=headers, timeout=30)
-    print("HTTP_STATUS:", response.status_code)
-    print("FINAL_URL:", response.url)
-    print("CONTENT_TYPE:", response.headers.get("content-type"))
-    response.raise_for_status()
-
-    soup = BeautifulSoup(response.text, "html.parser")
-    print("PAGE_TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "(no title)")
-    print("FETCHED_AT_UTC:", datetime.now(timezone.utc).isoformat())
-    tables = soup.find_all("table")
-    print("TABLE_COUNT:", len(tables))
-    for index, table in enumerate(tables, 1):
-        rows = []
-        for tr in table.find_all("tr"):
-            cells = [cell.get_text(" ", strip=True) for cell in tr.find_all(["th", "td"])]
-            if cells:
-                rows.append(" | ".join(cells))
-        print(f"TABLE_{index}_ROWS:")
-        for row in rows[:25]:
-            print(row)
-    text = soup.get_text(" ", strip=True)
-    print("PAGE_TEXT_SAMPLE:", text[:5000])
-    if not tables and "Stockerau" not in text and "Gänserndorf" not in text:
-        raise SystemExit("No recognizable group table found; inspect page text above.")
-
-if __name__ == "__main__":
-    main()
+ r=requests.get(URL,headers={"User-Agent":"Mozilla/5.0 HandballDashboard/1.0"},timeout=30);r.raise_for_status()
+ s=BeautifulSoup(r.text,"html.parser");ts=s.find_all("table")
+ if len(ts)<2:raise RuntimeError("nuLiga tables missing")
+ standings=[]
+ for tr in ts[0].find_all("tr"):
+  c=[x.get_text(" ",strip=True) for x in tr.find_all(["th","td"],recursive=False)]
+  if len(c)>=9 and c[0].isdigit() and ":" in c[6]:
+   standings.append(dict(rank=int(c[0]),team=c[1],matches=c[2],wins=c[3],draws=c[4],losses=c[5],goals=c[6],diff=c[7],points=c[8]))
+ if not any("Gänserndorf" in x["team"] for x in standings):raise RuntimeError("Standings validation failed")
+ fixtures=[];day=""
+ for tr in ts[1].find_all("tr"):
+  c=[x.get_text(" ",strip=True).replace("\xa0"," ") for x in tr.find_all(["th","td"],recursive=False)]
+  if len(c)>=8 and re.fullmatch(r"\d{2}\.\d{2}\.\d{4}",c[1] or ""):
+   day=c[1];time=c[2];home,away,score=c[5],c[6],c[7]
+  elif len(c)>=6 and re.fullmatch(r"\d{2}:\d{2}",c[0] or ""):
+   time=c[0];home,away,score=c[3],c[4],c[5]
+  else:continue
+  if not home or not away or home in ("Heimverein","Gastverein"):continue
+  if not re.fullmatch(r"\d+:\d+",score or "") or score=="0:0":score=""
+  fixtures.append(dict(date=day,time=time,home=home,away=away,score=score))
+ if not fixtures:raise RuntimeError("Fixture parsing failed")
+ Path("data.json").write_text(json.dumps(dict(source=URL,fetched_at=datetime.now(timezone.utc).isoformat(),standings=standings,fixtures=fixtures),ensure_ascii=False,indent=2),encoding="utf-8")
+ print("Imported",len(standings),"teams and",len(fixtures),"fixtures")
+if __name__=="__main__":main()
