@@ -1,6 +1,6 @@
 {
   "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680",
-  "fetched_at": "2026-12-05T11:46:50.897779+00:00",
+  "fetched_at": "2026-12-05T12:38:53.760109+00:00",
   "standings": [
     {
       "rank": 1,
@@ -26,6 +26,17 @@
     },
     {
       "rank": 3,
+      "team": "UHC Raiffeisenbank Gänserndorf",
+      "matches": "7",
+      "wins": "5",
+      "draws": "0",
+      "losses": "2",
+      "goals": "182:155",
+      "diff": "+27",
+      "points": "10"
+    },
+    {
+      "rank": 4,
       "team": "Union Korneuburg  Damen",
       "matches": "7",
       "wins": "5",
@@ -34,17 +45,6 @@
       "goals": "192:179",
       "diff": "+13",
       "points": "10"
-    },
-    {
-      "rank": 4,
-      "team": "UHC Raiffeisenbank Gänserndorf",
-      "matches": "6",
-      "wins": "4",
-      "draws": "0",
-      "losses": "2",
-      "goals": "151:129",
-      "diff": "+22",
-      "points": "8"
     },
     {
       "rank": 5,
@@ -59,17 +59,6 @@
     },
     {
       "rank": 6,
-      "team": "Roomz JAGS WVB",
-      "matches": "5",
-      "wins": "1",
-      "draws": "1",
-      "losses": "3",
-      "goals": "119:134",
-      "diff": "-15",
-      "points": "3"
-    },
-    {
-      "rank": 7,
       "team": "UNION St. Pölten",
       "matches": "5",
       "wins": "1",
@@ -77,6 +66,17 @@
       "losses": "3",
       "goals": "111:128",
       "diff": "-17",
+      "points": "3"
+    },
+    {
+      "rank": 7,
+      "team": "Roomz JAGS WVB",
+      "matches": "6",
+      "wins": "1",
+      "draws": "1",
+      "losses": "4",
+      "goals": "145:165",
+      "diff": "-20",
       "points": "3"
     },
     {
@@ -168,7 +168,7 @@
       "time": "12:30",
       "home": "Roomz JAGS WVB",
       "away": "UHC Raiffeisenbank Gänserndorf",
-      "score": "5:7"
+      "score": "26:31"
     },
     {
       "date": "08.12.2026",
