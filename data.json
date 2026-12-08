@@ -1,9 +1,20 @@
 {
   "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680",
-  "fetched_at": "2026-12-08T08:57:46.491434+00:00",
+  "fetched_at": "2026-12-08T10:09:53.963699+00:00",
   "standings": [
     {
       "rank": 1,
+      "team": "Union Korneuburg  Damen",
+      "matches": "8",
+      "wins": "6",
+      "draws": "0",
+      "losses": "2",
+      "goals": "239:207",
+      "diff": "+32",
+      "points": "12"
+    },
+    {
+      "rank": 2,
       "team": "Hypo NÖ 1",
       "matches": "5",
       "wins": "5",
@@ -14,7 +25,7 @@
       "points": "10"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "team": "SG Stockerau-Hollabrunn",
       "matches": "6",
       "wins": "5",
@@ -25,25 +36,14 @@
       "points": "10"
     },
     {
-      "rank": 3,
-      "team": "UHC Raiffeisenbank Gänserndorf",
-      "matches": "7",
-      "wins": "5",
-      "draws": "0",
-      "losses": "2",
-      "goals": "182:155",
-      "diff": "+27",
-      "points": "10"
-    },
-    {
       "rank": 4,
-      "team": "Union Korneuburg  Damen",
-      "matches": "7",
+      "team": "UHC Raiffeisenbank Gänserndorf",
+      "matches": "8",
       "wins": "5",
       "draws": "0",
-      "losses": "2",
-      "goals": "192:179",
-      "diff": "+13",
+      "losses": "3",
+      "goals": "210:202",
+      "diff": "+8",
       "points": "10"
     },
     {
@@ -175,7 +175,7 @@
       "time": "09:45",
       "home": "Union Korneuburg Damen",
       "away": "UHC Raiffeisenbank Gänserndorf",
-      "score": "13:11"
+      "score": "47:28"
     },
     {
       "date": "12.12.2026",
