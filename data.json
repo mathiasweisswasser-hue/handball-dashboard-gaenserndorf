@@ -1,6 +1,6 @@
 {
   "source": "https://oehb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBAT.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings&championship=N%C3%96HV+26%2F27&group=218680",
-  "fetched_at": "2026-12-12T10:30:48.224230+00:00",
+  "fetched_at": "2026-12-12T11:36:01.463351+00:00",
   "standings": [
     {
       "rank": 1,
@@ -182,7 +182,7 @@
       "time": "12:00",
       "home": "UHC Raiffeisenbank Gänserndorf",
       "away": "SG Stockerau-Hollabrunn",
-      "score": ""
+      "score": "13:25"
     },
     {
       "date": "20.12.2026",
